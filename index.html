@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthsary ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            background-size: 200% 200%;
+            animation: gradientMove 10s ease infinite;
+            overflow-x: hidden;
+        }
+
+        .wrapper {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            color: #fff;
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            animation: pulse 2s infinite;
+        }
+
+        p {
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
+            margin-top: 10px;
+        }
+
+        button {
+            width: 100%;
+            max-width: 250px;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 25px;
+            background: #fff;
+            color: #ff6b81;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* MUSIC BUTTON */
+        #musicBtn {
+            margin-top: 10px;
+        }
+
+        /* GALLERY */
+        .gallery {
+            position: fixed;
+            inset: 0;
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            padding: 70px 15px 20px;
+            background: rgba(0, 0, 0, 0.95);
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .photo {
+            position: relative;
+        }
+
+        .photo img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .caption {
+            position: absolute;
+            bottom: 5px;
+            left: 5px;
+            right: 5px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            font-size: 12px;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .close {
+            position: fixed;
+            top: 10px;
+            right: 15px;
+            z-index: 2000;
+            font-size: 28px;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 10px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* HEARTS */
+        .hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            width: 12px;
+            height: 12px;
+            background: #ff6b81;
+            transform: rotate(45deg);
+            animation: floatUp linear forwards;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #ff6b81;
+            border-radius: 50%;
+        }
+
+        .heart::before { left: -6px; }
+        .heart::after { top: -6px; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(45deg); }
+            100% { transform: translateY(-110vh) rotate(45deg); opacity: 0; }
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulse {
+            0%,100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="wrapper">
+    <div class="container">
+        <h1>Happy Monthsary ❤️</h1>
+        <p>Every moment with you is special 💕</p>
+
+        <button onclick="openGallery()">See Our Memories</button>
+        <button onclick="toggleMusic()" id="musicBtn">Play Music 🎵</button>
+    </div>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery" id="gallery">
+    <span class="close" onclick="closeGallery()">✖</span>
+
+    <div class="photo"><img src="images/images1.jpg"><span class="caption">Our first memory 💖</span></div>
+    <div class="photo"><img src="images/images2.jpg"><span class="caption">I miss you 💕</span></div>
+    <div class="photo"><img src="images/images3.jpg"><span class="caption">You & Me ❤️</span></div>
+    <div class="photo"><img src="images/images4.jpg"><span class="caption">Forever ♾</span></div>
+    <div class="photo"><img src="images/images5.jpg"><span class="caption">My love 💗</span></div>
+    <div class="photo"><img src="images/images6.jpg"><span class="caption">Always together 💞</span></div>
+    <div class="photo"><img src="images/images7.jpg"><span class="caption">Smile with you 😊</span></div>
+    <div class="photo"><img src="images/images8.jpg"><span class="caption">Memories 💕</span></div>
+    <div class="photo"><img src="images/images9.jpeg"><span class="caption">You complete me ❤️</span></div>
+    <div class="photo"><img src="images/images10.jpeg"><span class="caption">I love you forever 💖</span></div>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="music/music.mp4" type="audio/mp3">
+</audio>
+
+<script>
+
+function openGallery() {
+    document.getElementById('gallery').style.display = 'grid';
+}
+
+function closeGallery() {
+    document.getElementById('gallery').style.display = 'none';
+}
+
+let isPlaying = false;
+const music = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+
+function toggleMusic() {
+    if (!isPlaying) {
+        music.play();
+        musicBtn.innerHTML = "Pause Music ⏸";
+        isPlaying = true;
+    } else {
+        music.pause();
+        musicBtn.innerHTML = "Play Music 🎵";
+        isPlaying = false;
+    }
+}
+
+/* HEARTS */
+const hearts = document.getElementById('hearts');
+
+function createHeart() {
+    let h = document.createElement('div');
+    h.className = 'heart';
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDuration = (4 + Math.random() * 4) + 's';
+    hearts.appendChild(h);
+    setTimeout(() => h.remove(), 5000);
+}
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
